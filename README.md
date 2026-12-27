@@ -1,0 +1,40 @@
+# Loria Duo in 3D
+
+Interactive 3D model of an Atlantic Loria Duo 6006, the indoor unit of an air-to-water heat pump, with a NIBE UKV 40 buffer tank and the surrounding pipework. Runs in the browser.
+
+### [▶ Open the live demo](https://zappel-non-ai.github.io/Loria-Duo-3D/)
+
+[![3D model of the Loria Duo with the front panel removed](preview.png)](https://zappel-non-ai.github.io/Loria-Duo-3D/)
+
+## Features
+
+- **Legend** with the part numbers from the installation manual. Click a part for a description, specifications and the Atlantic and Remeha part codes.
+- **Views and cross-sections** from the front, the sides and the top.
+- **Water flow** for cooling, heating and hot water.
+- **Condensation map**: enter room temperature, humidity and supply temperature to see which parts may get wet.
+- **Open or closed cabinet**, a tilting electrical box, and parts you can hide.
+
+## Controls
+
+| Action | Mouse | Touch |
+| --- | --- | --- |
+| Rotate | Drag | One finger |
+| Zoom | Scroll | Pinch |
+| Move up or down | Shift + scroll, or arrow keys | Slider on the right |
+| Select a part | Click | Tap |
+
+## Run it locally
+
+Download the repository and open `index.html`. There is nothing to install.
+
+## Good to know
+
+- Recreated from photos and the installation manual. The outer dimensions of the cabinet follow the manual; many dimensions inside are estimates. Do not use the model to order or cut parts to size.
+- The pipework and buffer tank belong to one existing installation. Yours may look different.
+- Check part codes with your supplier before ordering.
+- This is not an official product of Atlantic, Remeha or NIBE. Brand names belong to their owners.
+- Work on the refrigerant circuit is reserved for certified technicians.
+
+## Third-party software
+
+[three.js](https://threejs.org) r128, MIT license (see `vendor/LICENSE-three.js.txt`).

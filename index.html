@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Loria Duo in 3D</title>
+    <meta
+      name="description"
+      content="Interactive 3D model of the Atlantic Loria Duo 6006 indoor unit, with legend, cross-section, water flow and condensation map."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="view">
+        <div id="wtl" class="lab" hidden></div>
+        <div id="pick" hidden></div>
+        <div id="leg" role="region" aria-label="Legend" hidden></div>
+        <div id="hgt" role="group" aria-label="Height">
+          <button type="button" id="hop" aria-label="Up">↑</button
+          ><input type="range" id="hoog" min="0" max="220" step="1" value="150" aria-label="Height in the model" title="Height" /><button
+            type="button"
+            id="neer"
+            aria-label="Down"
+          >
+            ↓
+          </button>
+        </div>
+        <div id="hulp" role="region" aria-label="Tools" hidden>
+          <div class="lh">
+            <h2>Tools</h2>
+            <button type="button" id="hulpx">Close</button>
+          </div>
+          <h3>View</h3>
+          <div class="seg" id="aanz">
+            <button type="button" data-a="voor">Front</button><button type="button" data-a="achter">Back</button
+            ><button type="button" data-a="links">Left</button><button type="button" data-a="rechts">Right</button
+            ><button type="button" data-a="boven">Top</button>
+          </div>
+          <h3>Cross-section</h3>
+          <div class="seg" id="snij">
+            <button type="button" data-s="" aria-pressed="true">Off</button
+            ><button type="button" data-s="voor" aria-pressed="false">Front</button
+            ><button type="button" data-s="links" aria-pressed="false">Left</button
+            ><button type="button" data-s="rechts" aria-pressed="false">Right</button
+            ><button type="button" data-s="boven" aria-pressed="false">Top</button>
+          </div>
+          <input type="range" id="diep" min="0" max="100" value="35" aria-label="Depth of the cross-section" disabled />
+          <h3>Water flow</h3>
+          <div class="seg" id="stand">
+            <button type="button" data-w="" aria-pressed="true">Off</button
+            ><button type="button" data-w="koel" aria-pressed="false">Cooling</button
+            ><button type="button" data-w="warm" aria-pressed="false">Heating</button
+            ><button type="button" data-w="tap" aria-pressed="false">Hot water</button>
+          </div>
+          <p id="wuit" aria-live="polite">Choose a mode.</p>
+          <h3>Condensation map</h3>
+          <div class="seg" id="cond">
+            <button type="button" data-c="" aria-pressed="true">Off</button
+            ><button type="button" data-c="1" aria-pressed="false">On</button>
+          </div>
+          <div class="inv">
+            <label>Room °C<input id="ct" type="number" inputmode="decimal" min="5" max="40" step="0.5" value="24" /></label
+            ><label>Humidity %<input id="cv" type="number" inputmode="decimal" min="20" max="100" step="1" value="65" /></label
+            ><label>Supply °C<input id="ca" type="number" inputmode="decimal" min="7" max="30" step="0.5" value="18" /></label>
+          </div>
+          <div id="cuit" aria-live="polite"></div>
+          <h3>Hidden parts</h3>
+          <p id="vuit">Tap a part and choose Hide.</p>
+          <div class="seg" id="vlijst" style="margin-top: 8px"></div>
+        </div>
+        <div class="tools">
+          <button id="hulpb" type="button" aria-expanded="false" aria-controls="hulp">Tools</button
+          ><button id="terug" type="button" hidden>Show all</button
+          ><button id="legb" type="button" aria-expanded="false" aria-controls="leg">Legend</button
+          ><label><input type="checkbox" id="bare" />Bare metal</label><label><input type="checkbox" id="flow" />Water flow</label
+          ><label><input type="checkbox" id="kast" />Closed</label><button id="rkb" type="button">Electrical box: hidden</button
+          ><button id="home" type="button">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/OrbitControls.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
