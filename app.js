@@ -20,6 +20,7 @@
         ["20", "afk", [-15, 26.6, 33], "Drain valve"],
         ["21", "deb", [2, 132.4, 1], "Flow meter"],
         ["22", "r22", [0.6, 31.6, 32], "Electric heating element, hot water"],
+        ["23", "an", [-2, 34.9, 16], "Anode"],
         ["24", "reset", [6.4, 165.6, 1], "Reset button, overheating"],
         ["25", "s25", [1.6, 136, -13], "Heat pump outlet sensor (supply)"],
         ["26", "s26", [6, 143, 3.4], "Heat pump inlet sensor (return)"],
@@ -53,6 +54,8 @@
         ["J", "elk", [19.4, 100, 36], "230 V junction box"],
         ["N", "kraan", [14.5, 76, -34], "Tap with filling hose"],
         ["M", "mod", [-6, 131, 37], "Modbus connection"],
+        ["S", "spir", [-12, 50, 17], "Coil in the hot water tank"],
+        ["O", "doorv", [20.6, 122.6, -22.6], "Cable grommets (two)"],
       ],
     ],
   ];
@@ -529,6 +532,15 @@
       o.rotation.x = -Math.PI / 2;
       o.position.y = 171;
     }
+    const ovaal = (p, b, h, x = 0, y = 0) => {
+      const q = h - b;
+      p.moveTo(x + b, y - q);
+      p.lineTo(x + b, y + q);
+      p.absarc(x, y + q, b, 0, Math.PI, false);
+      p.lineTo(x - b, y - q);
+      p.absarc(x, y - q, b, Math.PI, 2 * Math.PI, false);
+      return p;
+    };
     {
       const a = (x1, z1, x2, z2, m) => {
         const L = Math.hypot(x2 - x1, z2 - z1),
@@ -536,8 +548,23 @@
         o.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
       };
       a(-13.3, -29, 13.3, -29, "white");
-      a(-29.4, -12.6, -13.3, -29, "white");
-      a(29.4, -12.6, 13.3, -29, "white");
+      for (const q of [-1, 1]) {
+        const L = Math.hypot(16.1, 16.4),
+          sh = new T.Shape();
+        sh.moveTo(-L / 2, -29.5);
+        sh.lineTo(L / 2, -29.5);
+        sh.lineTo(L / 2, 29.5);
+        sh.lineTo(-L / 2, 29.5);
+        sh.lineTo(-L / 2, -29.5);
+        sh.holes.push(ovaal(new T.Path(), 2.45, 3.8, 1.8, -18.8));
+        const o = add(
+          "kast",
+          new T.ExtrudeGeometry(sh, { depth: 0.4, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -0.2),
+          "white",
+        );
+        o.position.set(q * 21.35, 141.5, -20.8);
+        o.rotation.y = -Math.atan2(-16.4, -q * 16.1);
+      }
       a(-29.4, 0, -29.4, -12.6, "white");
       a(29.4, 0, 29.4, -12.6, "white");
     }
@@ -1204,7 +1231,7 @@
     }
     P.hend = ["Handle", "Operates the valve."];
     cyl("kr", [-17.4, 160.3, -6.7], [-17, 160.3, -6.6], 1.2, "cu");
-    cyl("kr", [-15.8, 160.3, -6.7], [-19, 160.3, -6.7], 1.15, "cu");
+    cyl("kr", [-14.2, 160.3, -6.7], [-20, 160.3, -6.7], 1.15, "cu");
     cyl("kr", [9.4, 160.3, -6.6], [11, 160.3, -6.6], 1.15, "cu");
     // bend, sensor 26, flow meter
     tube(
@@ -1849,7 +1876,7 @@
         g.fillStyle = "#1a1a1a";
         for (let i = x; i < x + w; i += 3 + rnd() * 6) g.fillRect(i, y, 1 + rnd() * 3, h);
       };
-      lab(0.1, 68, 15.6, 16, 512, 524, (g) => {
+      lab(0.1, 82, 15.6, 16, 512, 524, (g) => {
         g.font = "600 40px sans-serif";
         g.fillText("Tank 190 L", 30, 110);
         bar(g, 30, 330, 130, 130);
@@ -1857,7 +1884,7 @@
         g.fillStyle = "#fafafa";
         for (let i = 0; i < 70; i++) g.fillRect(362 + rnd() * 92, 62 + rnd() * 92, 8, 8);
       });
-      lab(-0.52, 42.6, 20.8, 10.6, 512, 262, (g) => {
+      lab(-0.48, 54.6, 20.8, 10.6, 512, 262, (g) => {
         g.font = "600 22px sans-serif";
         g.fillText("Module 023 011", 280, 44);
         g.strokeStyle = "#333";
@@ -1876,7 +1903,7 @@
         }
         bar(g, 430, 120, 60, 100);
       });
-      lab(0.58, 30.4, 15, 5.6, 512, 192, (g) => {
+      lab(-0.02, 46.6, 15, 5.6, 512, 192, (g) => {
         bar(g, 30, 80, 220, 70);
         g.font = "600 26px sans-serif";
         g.fillText("190 L", 300, 150);
@@ -2084,8 +2111,9 @@
       w(
         "cgrey",
         0.55,
-        [30, 126, -16],
-        [16, 125.4 + k * 0.4, -13],
+        [18.4 - k * 0.5, 123.2 + k, -20.3 - k * 0.4],
+        [16.4 - k * 0.4, 124.6 + k * 0.4, -16.6],
+        [10, 126.4, -9.4 + k * 0.5],
         [4, 127.6, -4 + k],
         [-1, 124.4, 2 + k],
         [-4.6 + k, 120.4, 9],
@@ -2120,11 +2148,31 @@
       );
     w("cwhite", 0.36, [-23.6, 104, 30], [-25.4, 92, 30], [-23, 76, 31], [-10, 68, 34], [0, 78, 33], [5, 100, 32], [4, 117, 31]);
     w("cyel", 0.18, [9, 115, 32], [12, 113, 34], [11, 107, 34], [10.6, 103, 33]);
-    w("cwhite", 0.32, [-14, 121, -20], [-6, 124.4, -14.6], [-4.6, 122.6, -6], [-6.4, 121, 3], [-9.6, 119.6, 13], [-11.6, 117.4, 25]);
+    w(
+      "cwhite",
+      0.32,
+      [-18.3, 122.2, -20],
+      [-15.6, 121.6, -18.6],
+      [-6, 124.4, -14.6],
+      [-4.6, 122.6, -6],
+      [-6.4, 121, 3],
+      [-9.6, 119.6, 13],
+      [-11.6, 117.4, 25],
+    );
     w("cwhite", 0.5, [-14, 128, -10], [-11.6, 123.6, -3], [-10.4, 121.6, 4], [-11.8, 120.4, 11], [-14, 118, 24]);
     w("cblk", 0.45, [-13.6, 127.2, 4], [-12, 124, 3.6], [-9.4, 122, 2], [-8.6, 120.6, -3]);
     cyl("dr", [-13, 128, 4.4], [-10.4, 125, 3.6], 0.9, "cblk");
-    w("dark", 0.42, [24, 122, -13], [14, 122.4, 1], [6, 122, 5.6], [-3, 121.6, 9.4], [-14, 120.6, 15], [-22, 118.6, 22]);
+    w(
+      "dark",
+      0.42,
+      [18.7, 121.6, -19.9],
+      [18.6, 121.6, -13],
+      [14, 122.4, 1],
+      [6, 122, 5.6],
+      [-3, 121.6, 9.4],
+      [-14, 120.6, 15],
+      [-22, 118.6, 22],
+    );
     w("cblk", 0.6, [14, 123.4, 3], [9.4, 122, 6], [7, 120.4, 11], [4.6, 119.8, 17], [2, 119, 28], [3, 117, 32]);
     w("cblk", 0.45, [14.4, 126, 2], [8.6, 123.4, 5], [6.6, 120.8, 11], [4, 119.8, 17], [-2, 118.4, 26]);
     box("dr", [4.8, 119.6, 16.6], [2.6, 1, 2.6], "plast");
@@ -2199,7 +2247,7 @@
     thr("nip", [7.2, 136, -13.4], [-0.86, 0, -0.51], 1.8, 4);
     hex("nip", [4.9, 136, -14.8], 2.1, 1.5, "brass", [-0.86, 0, -0.51]);
     panel.push(cyl("r22", [0.6, 31.6, 32.4], [0.6, 31.6, 33.2], 10, "cblk", undefined, undefined, 56));
-    P.geel = ["Warning sticker", "Safety group required. That is the assembly on the cold water pipe, letter I."];
+    P.geel = ["Warning sticker", "Safety unit required. That is the assembly on the cold water pipe, letter I."];
     decal(
       "geel",
       [21.6, 158.6, -21.1],
@@ -2213,22 +2261,108 @@
         g.strokeRect(w * 0.03, h * 0.05, w * 0.94, h * 0.9);
         g.fillStyle = "#15171a";
         g.font = "600 " + w * 0.105 + "px sans-serif";
-        g.fillText("Safety group", w * 0.07, h * 0.42);
+        g.fillText("Safety unit", w * 0.07, h * 0.42);
         g.fillText("required", w * 0.07, h * 0.7);
       },
       0,
       2.347,
     );
-    P.spir = ["Coil in the hot water tank", "Shown in principle, not to scale. The heating water gives its heat to the tap water here."];
-    const SP = [];
-    for (let i = 0; i <= 72; i++) {
-      const a = 0.9 + (i / 72) * Math.PI * 8;
-      SP.push([Math.sin(a) * 17, 50 - (i / 72) * 28, Math.cos(a) * 17]);
+    Object.assign(P, {
+      spir: [
+        "Coil in the hot water tank",
+        "Heat exchanger as shown in figure 7: nine turns at the top and five below, with a gap between them for the inspection cover. The heating water gives its heat to the tap water here.",
+      ],
+      kuip: ["Inner tank", "Enamelled steel, with insulation between the tank and the white casing."],
+      an: [
+        "Anode, part 23",
+        "Mounted on the round inspection cover. It slowly dissolves and so protects the tank from rust. According to the manual, replace it when its diameter is below 13 mm.",
+      ],
+      koud: ["Cold water pipe in the tank", "Carries the cold water from connection 8 to the bottom."],
+      warmw: ["Hot water outlet in the tank", "Takes the hottest water from the top of the tank to connection 9."],
+    });
+    const SP = [],
+      spH = (u) => (u < 9.3 ? 62.5 - u * 2.74 : u < 10 ? 37.02 - (u - 9.3) * 16.6 : 25.4 - (u - 10) * 2.64);
+    for (let i = 0; i <= 236; i++) {
+      const u = (i / 236) * 14.7,
+        a = -0.15 + u * 2 * Math.PI;
+      SP.push([Math.sin(a) * 20.3, spH(u), Math.cos(a) * 20.3]);
     }
-    tube("spir", SP, 1.1, "steel");
-    tube("spir", [SP[72], [-14, 24, 14], [-16.6, 36, 20], [-17.4, 48, 22], [-17, 52.6, 23]], 1.1, "steel");
-    tube("spir", [[-5, 53, 27], [2, 52.6, 22], SP[0]], 1.1, "steel");
-    cyl("r22", [1, 30, 28], [1, 30, -10], 1.3, "nick");
+    const SPI = [
+        [-5.6, 67, 28.6],
+        [-5.6, 67, 25.4],
+        [-6.6, 65.8, 22.4],
+        [-5.2, 63.6, 20.6],
+      ],
+      SPU = [
+        [-19.4, 11.9, -4],
+        [-16.6, 10.6, 1.4],
+        [-11.4, 9.8, 3.6],
+        [-7.6, 10.6, 3.4],
+        [-6.5, 14, 3.1],
+        [-6.5, 40, 3.1],
+        [-6.5, 58, 3.1],
+        [-7.4, 64, 5.4],
+        [-10.6, 66.7, 11.6],
+        [-14.2, 67, 19.4],
+        [-16.2, 67, 23.2],
+      ];
+    {
+      const lijn = new T.CatmullRomCurve3([...SPI, ...SP, ...SPU].map(V)),
+        o = add("spir", new T.TubeGeometry(lijn, 900, 1.2, 14), "steel");
+      for (const a of [0.55, 2.6, -1.9])
+        cyl("spir", [Math.sin(a) * 22, 11.6, Math.cos(a) * 22], [Math.sin(a) * 22, 64, Math.cos(a) * 22], 0.4, "steel");
+      const pr = [];
+      for (let i = 0; i <= 12; i++) {
+        const a = ((i / 12) * Math.PI) / 2;
+        pr.push([24.4 * Math.sin(a), 12.5 - 8 * Math.cos(a)]);
+      }
+      for (let i = 0; i <= 12; i++) {
+        const a = ((i / 12) * Math.PI) / 2;
+        pr.push([24.4 * Math.cos(a), 100 + 8 * Math.sin(a)]);
+      }
+      pr[24][0] = 0.01;
+      const k = add(
+        "kuip",
+        new T.LatheGeometry(
+          pr.map((p) => new T.Vector2(...p)),
+          72,
+        ),
+        "grey",
+      );
+      k.material.side = T.DoubleSide;
+      k.material.color.setHex(0xc3cdd3);
+      k.userData.base = k.material.color.clone();
+    }
+    tube(
+      "koud",
+      [
+        [2.4, 112.6, 0.5],
+        [2.4, 106, 0.5],
+        [4.8, 97, 1.6],
+        [5.8, 88, 2.8],
+        [5.8, 40, 2.8],
+        [5.8, 9.2, 2.8],
+      ],
+      0.85,
+      "cwhite",
+    );
+    cyl("koud", [5.8, 8.4, 2.8], [5.8, 9.4, 2.8], 1.5, "cwhite");
+    tube(
+      "warmw",
+      [
+        [-1.6, 112.6, 6],
+        [-1.6, 108, 6],
+        [-1.6, 105.6, 6],
+      ],
+      0.95,
+      "nick",
+    );
+    cyl("an", [-2, 34.9, 29], [-2, 34.9, 25], 0.6, "nick");
+    cyl("an", [-2, 34.9, 25.2], [-2, 34.9, 8], 1.3, "zinc");
+    cyl("s28", [2.6, 33.2, 29], [2.6, 33.2, -11.6], 0.6, "nick");
+    cyl("r22", [1.4, 30.1, 29], [1.4, 30.1, -2.6], 0.75, "cu");
+    cyl("r22", [0.6, 31.6, 24.6], [0.6, 31.6, 28.4], 8.6, "grey", undefined, undefined, 40);
+    cyl("kuip", [-14.4, 27.3, 18.9], [-17, 26.9, 23.4], 1.2, "brass");
     // tilting electrical box with controller and expansion vessel
     const hv = [
         [-18.9, 147.1, -0.8],
@@ -2601,7 +2735,7 @@
       sc.updateMatrixWorld(true);
       const t = new Map(RK),
         kin = new Set(ki.children),
-        niet = new Set(["muur", "front", "buffer", "geel", "boiler", "spir"]),
+        niet = new Set(["muur", "front", "buffer", "geel", "boiler", "spir", "kuip", "an", "koud", "warmw"]),
         b = new T.Box3(),
         v = new T.Vector3(),
         c = new T.Vector3(),
@@ -2673,7 +2807,12 @@
           dz = 0,
           dy = 0,
           vast = false;
-        if (id === "exp" || zijp) {
+        const kraanblok =
+          (id === "kr" || id === "hend") && c.y > 156 && c.y < 165 && c.x > -18 && c.x < 9.4 && !(c.x < -16.6 && id === "kr") && c.z < 0;
+        if (kraanblok) {
+          vast = true;
+          dy = dyM(0, 160.3);
+        } else if (id === "exp" || zijp) {
           vast = true;
           dx = zijp;
           dy = dyM(c.x, c.y);
@@ -2758,6 +2897,65 @@
         g.computeBoundingBox();
       }
       kg.rotation.x = kr;
+    }
+    // hose connections on the tank 14 cm higher, as in figure 7 and the photo
+    const hoger = (y) => (y >= 108 ? y : y <= 64 ? y + 14 : 78 + ((y - 64) * 30) / 44);
+    {
+      const v = new T.Vector3(),
+        inv = new T.Matrix4();
+      for (const o of all) {
+        if (!["sl", "vatk", "isp"].includes(o.userData.id)) continue;
+        o.updateWorldMatrix(true, false);
+        inv.copy(o.matrixWorld).invert();
+        const g = (o.geometry = o.geometry.clone()),
+          a = g.attributes.position;
+        for (let i = 0; i < a.count; i++) {
+          v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld);
+          v.y = hoger(v.y);
+          v.applyMatrix4(inv);
+          a.setXYZ(i, v.x, v.y, v.z);
+        }
+        a.needsUpdate = true;
+        g.computeBoundingSphere();
+        g.computeBoundingBox();
+      }
+    }
+    // cable grommets in the angled rear panels
+    P.doorv = [
+      "Cable grommet",
+      "Oval opening with a rubber edge, in both angled rear panels. The cables enter the cabinet here. Drawn without cables on the outside.",
+    ];
+    for (const q of [-1, 1]) {
+      const n = V([q * 0.713, 0, -0.701]),
+        c = V([q * 20.09, 122.1, -22.08]),
+        deel = (vorm, z, d, m, bev) => {
+          const o = add(
+            "doorv",
+            new T.ExtrudeGeometry(vorm, {
+              depth: d,
+              curveSegments: 24,
+              bevelEnabled: !!bev,
+              bevelThickness: 0.12,
+              bevelSize: 0.12,
+              bevelSegments: 3,
+            }),
+            m,
+          );
+          o.position.copy(c).addScaledVector(n, z);
+          o.rotation.y = Math.atan2(n.x, n.z);
+        },
+        ring = (b, h, b2, h2) => {
+          const v = ovaal(new T.Shape(), b, h);
+          v.holes.push(ovaal(new T.Path(), b2, h2));
+          return v;
+        };
+      deel(ring(2.75, 3.95, 2.25, 3.45), 0.24, 0.2, "plast", 1);
+      deel(ring(2.4, 3.6, 2.13, 3.33), -1.5, 1.8, "plast");
+      deel(ovaal(new T.Shape(), 2.4, 3.6), -1.7, 0.2, "cblk");
+      const b = c.clone().addScaledVector(n, 0.2);
+      b.y -= 5;
+      const e = b.clone().addScaledVector(n, 0.25),
+        a = cyl("kast", [b.x, b.y, b.z], [e.x, e.y, e.z], 0.38, "steel");
     }
     // polystyrene: grain at true scale on every face
     for (const o of all) {
@@ -2859,16 +3057,15 @@
         [-8, 128.6, -7],
         [-4.2, 120.8, 14],
         [-2.8, 111, 31.6],
-        [-6.4, 78, 32.2],
-        [-7, 57, 31.8],
-        [-5, 53, 27],
+        [-6.4, 88, 32.2],
+        [-7, 73, 31.8],
+        ...SPI,
         ...SP.filter((_, i) => i % 4 === 0),
-        [-16.6, 36, 20],
-        [-17, 52.6, 23],
-        [-20.4, 54, 30],
-        [-20.6, 60, 30.6],
-        [-18, 80, 33],
-        [-13, 97, 32.4],
+        ...SPU,
+        [-20.4, 68, 30],
+        [-20.6, 74, 30.6],
+        [-18, 90, 33],
+        [-13, 101, 32.4],
         [-9.6, 111, 31.6],
         [-14, 123, 17.6],
         [-22.6, 129.6, 7.6],
@@ -2911,7 +3108,7 @@
         a: 0xf2a33a,
         b: 0xd6281f,
         l: "hot water",
-        t: "<b>Hot water.</b> The 3-way valve sends the water through the coil in the hot water tank. The floor gets nothing for a while. The coil is shown in principle.",
+        t: "<b>Hot water.</b> The 3-way valve sends the water through the coil in the hot water tank. The floor gets nothing for a while. Use a cross-section to see inside.",
       },
     };
     let wm = "koel";
@@ -2956,14 +3153,24 @@
             u.tr = o.material.transparent;
             u.op = o.material.opacity;
           }
-          const x =
-            (sel === "klep" || sel === "c27") &&
-            u.id !== sel &&
-            u.id !== "boiler" &&
-            u.id !== "muur" &&
-            !(sel === "c27" && ["g10", "g11"].includes(u.id));
+          const vatin = ["spir", "an", "koud", "warmw"].includes(sel),
+            x = vatin
+              ? ["boiler", "kuip", "front", "isp", "r22"].includes(u.id)
+              : (sel === "klep" || sel === "c27") &&
+                u.id !== sel &&
+                u.id !== "boiler" &&
+                u.id !== "muur" &&
+                !(sel === "c27" && ["g10", "g11"].includes(u.id));
           o.material.transparent = x || u.tr;
-          o.material.opacity = x ? (u.id === "blok" ? 0.5 : sel === "c27" && u.id === "kl" ? 0.45 : 0.09) : u.op;
+          o.material.opacity = x
+            ? u.id === "blok"
+              ? 0.5
+              : sel === "c27" && u.id === "kl"
+                ? 0.45
+                : vatin && u.id === "r22"
+                  ? 0.35
+                  : 0.09
+            : u.op;
           o.material.depthWrite = !x;
           o.material.emissive.setHex(sel === u.id ? 0x1b4f9c : u.id === "klep" && $("flow").checked ? 0x0f6b3a : 0);
         }
@@ -2993,7 +3200,7 @@
             )
             .join(""),
       ).join("") +
-      "<p>Numbers follow figure 7 of the installation manual. Letters belong to this model. Not drawn: 23, the anode in the tank.</p>";
+      "<p>Numbers follow figure 7 of the installation manual. Letters belong to this model. Use a cross-section to see inside the hot water tank.</p>";
     const setRk = (v) => {
       rk = v;
       kg.rotation.x = v === 1 ? 1.54 : 0;
@@ -3112,12 +3319,12 @@
     const choose = (n) => {
       const x = cat.find((q) => q[0] === n);
       if (!x) return;
-      if (!/^([A-FNIP]|2|4|5|8\/9|10|11|12|19)$/.test(n)) open();
+      if (!/^([A-FNIOP]|2|4|5|8\/9|10|11|12|19)$/.test(n)) open();
       if (hid.delete(x[1])) verb();
       if (RP[1][n] && (!rk || n === "2")) setRk(n === "2" ? 2 : 1);
       pk = n;
       sel = x[1] || null;
-      const big = /^[A-G]$|^(20|22|28)$/.test(n),
+      const big = /^[A-GS]$|^(20|22|23|28)$/.test(n),
         c = V(x[2]),
         k = (big ? 150 : n === "1" || n === "14" || n === "N" ? 120 : n === "V" ? 84 : n === "P" ? 88 : 62) * (cam.aspect < 1 ? 1.25 : 1);
       flyTo(
@@ -3130,15 +3337,19 @@
                 ? [0.3, 0.3, 0.9]
                 : n === "N"
                   ? [1, 0.35, 0.35]
-                  : n === "V"
-                    ? [0.75, 0.4, -0.1]
-                    : n === "M"
-                      ? rk === 2
-                        ? [0.1, 1, -0.3]
-                        : [0.5, 0.95, 0.1]
-                      : n === "14"
-                        ? [-0.5, 0.7, 0.6]
-                        : [-0.34, 0.3, 0.9],
+                  : n === "O"
+                    ? [1, 0.2, -0.6]
+                    : n === "23" || n === "S"
+                      ? [0.55, 0.3, 0.9]
+                      : n === "V"
+                        ? [0.75, 0.4, -0.1]
+                        : n === "M"
+                          ? rk === 2
+                            ? [0.1, 1, -0.3]
+                            : [0.5, 0.95, 0.1]
+                          : n === "14"
+                            ? [-0.5, 0.7, 0.6]
+                            : [-0.34, 0.3, 0.9],
             ).multiplyScalar(k),
           ),
       );

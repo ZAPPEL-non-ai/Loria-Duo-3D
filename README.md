@@ -21,6 +21,10 @@ Interactive 3D model of an Atlantic Loria Duo 6006, the indoor unit of an air-to
 <td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/condensation-map.png" alt="Condensation map" width="100%"></a><br><b>Condensation map</b><br>Shows which parts get wet, are borderline or stay dry.</td>
 <td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/cross-section.png" alt="Cross-section" width="100%"></a><br><b>Cross-section</b><br>Cut through the cabinet from the front.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/hot-water-tank.png" alt="Hot water tank" width="100%"></a><br><b>Hot water tank</b><br>Coil, anode, sensor and heating element, based on the manual drawing.</td>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/cable-grommet.png" alt="Cable grommet" width="100%"></a><br><b>Cable grommet</b><br>One of the two openings at the back.</td>
+</tr>
 </table>
 
 ## Features
@@ -46,7 +50,7 @@ Download the repository and open `index.html`. There is nothing to install.
 
 ## Good to know
 
-- Recreated from photos and the installation manual. The outer dimensions of the cabinet follow the manual; many dimensions inside are estimates. Do not use the model to order or cut parts to size.
+- Recreated from photos and the installation manual. The outer dimensions of the cabinet follow the manual; the inside of the tank is based on figure 7 of that manual; many other dimensions are estimates. Do not use the model to order or cut parts to size.
 - The pipework and buffer tank belong to one existing installation. Yours may look different.
 - Check part codes with your supplier before ordering.
 - This is not an official product of Atlantic, Remeha or NIBE. Brand names belong to their owners.
