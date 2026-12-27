@@ -4,7 +4,24 @@ Interactive 3D model of an Atlantic Loria Duo 6006, the indoor unit of an air-to
 
 ### [▶ Open the live demo](https://zappel-non-ai.github.io/Loria-Duo-3D/)
 
-[![3D model of the Loria Duo with the front panel removed](preview.png)](https://zappel-non-ai.github.io/Loria-Duo-3D/)
+[![3D model of the Loria Duo with the front panel removed](images/open.png)](https://zappel-non-ai.github.io/Loria-Duo-3D/)
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/closed.png" alt="Closed cabinet" width="100%"></a><br><b>Closed cabinet</b><br>With the front panel in place.</td>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/inside.png" alt="Inside the module" width="100%"></a><br><b>Inside the module</b><br>Dirt separator, heat exchanger, pump and wiring.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/legend.png" alt="Legend" width="100%"></a><br><b>Legend</b><br>Description, specifications and part codes.</td>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/water-flow.png" alt="Water flow" width="100%"></a><br><b>Water flow</b><br>Heating mode: red is supply, orange is return.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/condensation-map.png" alt="Condensation map" width="100%"></a><br><b>Condensation map</b><br>Shows which parts get wet, are borderline or stay dry.</td>
+<td width="50%" valign="top"><a href="https://zappel-non-ai.github.io/Loria-Duo-3D/"><img src="images/cross-section.png" alt="Cross-section" width="100%"></a><br><b>Cross-section</b><br>Cut through the cabinet from the front.</td>
+</tr>
+</table>
 
 ## Features
 

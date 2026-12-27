@@ -110,8 +110,19 @@
     ],
   };
   const START = { c: [-16, 117, -10], e: [88, 172, 392] };
+  const webgl = () => {
+    try {
+      const c = document.createElement("canvas");
+      return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {
+      return false;
+    }
+  };
   if (!window.THREE || !THREE.OrbitControls) {
     $("view").innerHTML = '<p style="padding:20px">The 3D model could not load. Refresh the page to try again.</p>';
+  } else if (!webgl()) {
+    $("view").innerHTML =
+      '<p style="padding:20px">This browser cannot show 3D because WebGL is unavailable. Turn on hardware acceleration or try another browser.</p>';
   } else {
     const T = THREE,
       V = (a) => new T.Vector3(...a),
